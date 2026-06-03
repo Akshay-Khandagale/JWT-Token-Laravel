@@ -16,25 +16,11 @@ class RoleMiddleware
      */
     public function handle(Request $request, Closure $next, ...$roles)
     {
-        if (!Auth::check()) {
+        $user = $request->user();
+
+        if (!$user || !in_array($user->role, $roles)) {
             return response()->json([
-                'success' => false,
-                'message' => 'Unauthenticated. Please login.'
-            ], 401);
-        }
-
-        $user = Auth::user();
-
-        // If no specific roles passed, allow any authenticated user
-        if (empty($roles)) {
-            return $next($request);
-        }
-
-        // Check if user's role is in the allowed roles
-        if (!in_array($user->role, $roles)) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Unauthorized. Insufficient permissions.'
+                'message' => 'Unauthorized'
             ], 403);
         }
 

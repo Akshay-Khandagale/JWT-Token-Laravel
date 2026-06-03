@@ -15,7 +15,7 @@ class RegisterController extends Controller
         return view('Register');
     }
 
-    public function store(Request $request)
+    public function register(Request $request)
     {
         $request->validate([
             'name'     => 'required|string|max:255',
@@ -44,10 +44,6 @@ class RegisterController extends Controller
 
     public function loginData(Request $request)
     {
-        $request->validate([
-            'email' => 'required|email',
-            'password' => 'required'
-        ]);
     
         if (!Auth::attempt([
             'email' => $request->email,
@@ -58,7 +54,7 @@ class RegisterController extends Controller
             ], 401);
         }
     
-        $user = Auth::user(); // UserRegister model
+        $user = Auth::user(); // Check logged-in user
     
         // create sanctum token
         $token = $user->createToken('login-token')->plainTextToken;

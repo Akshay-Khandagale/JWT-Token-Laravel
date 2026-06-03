@@ -38,7 +38,7 @@ $('#loginForm').submit(function(e){
     $('.error-email,.error-password').text('');
 
     $.ajax({
-        url: '/api/loginpage',
+        url: '/api/loginData',
         type: 'POST',
         data: $(this).serialize(),
         success: function(res){
@@ -60,6 +60,9 @@ $('#loginForm').submit(function(e){
                 $.each(xhr.responseJSON.errors, function(key, value){
                     $('.error-'+key).text(value[0]);
                 });
+            } else if(xhr.status === 401){
+                localStorage.removeItem('token');
+                window.location.href = '/login-page';
             } else {
                 alert('Invalid credentials');
             }

@@ -7,35 +7,33 @@ use App\Http\Controllers\AddUserController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\Api\AuthController;
 
-// Route::get('/user', function (Request $request) {
-//     return $request->user();
-// })->middleware('auth:sanctum');
+    Route::get('/index', function () {
+        return view('index');
+    });
 
-// Route::get('/ping', function () {
-//     return ['status' => 'ok from web'];
-// });
-// Regular user routes (or allow both)
-Route::get('/index', function () {
-    return view('index');
-});
+    Route::get('/admin', function () {
+        return view('admin');
+    });
 
-Route::get('/admin', function () {
-    return view('admin');
-});
+    Route::get('add-user',[AddUserController::class,'addUser']);
+    Route::post('savelink',[AddUserController::class,'saveLink']);
 
-Route::get('add-user',[AddUserController::class,'addUser']);
-Route::post('savelink',[AddUserController::class,'saveLink']);
 
-// Show page
-    Route::get('/users', [AddUserController::class, 'userReport']);
+    // Show page
+        Route::get('/users', [AddUserController::class, 'userReport']);
 
-// AJAX Request
-Route::get('/getdata', [AddUserController::class, 'getData']);
+    // AJAX Request
+    Route::get('/getdata', [AddUserController::class, 'getData']);
 
-// New Registration
-Route::get('/register', [RegisterController::class, 'create']);
-Route::post('/register', [RegisterController::class, 'store']);
+    // New Registration
+    Route::middleware(['auth', 'role:admin'])->group(function () {
+        Route::get('/register', [RegisterController::class, 'create']);
+        Route::post('/register', [RegisterController::class, 'register']);
+    });
+
 
 // Login page and processing (web/session-based)
-Route::get('/loginpage', [RegisterController::class, 'createlogin']);
-Route::post('/loginpage', [RegisterController::class, 'loginData']);
+Route::get('/loginpage', [RegisterController::class, 'createlogin'])->name('login');
+Route::post('/loginData', [RegisterController::class, 'loginData']);
+
+
